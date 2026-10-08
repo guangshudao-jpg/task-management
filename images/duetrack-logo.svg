@@ -1,0 +1,20 @@
+<svg width="760" height="200" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Duetrack logo</title>
+  <desc>青い角丸の正方形の中に2本の波線が重なるアイコンと、"duetrack" のワードマークからなるロゴ</desc>
+
+  <!-- icon -->
+  <rect x="20" y="20" width="160" height="160" rx="34" fill="#2563EB"/>
+  <path d="M48,118 Q73,78 98,118 T148,118"
+        fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.55"/>
+  <path d="M48,88 Q73,128 98,88 T148,88"
+        fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- wordmark -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&amp;display=swap');
+    .wm { font-family: 'Poppins', 'Helvetica Rounded', Arial, sans-serif; font-weight: 700; font-size: 72px; }
+  </style>
+  <text x="216" y="128" class="wm">
+    <tspan fill="#2563EB" dy="0">d</tspan><tspan fill="#2563EB" dy="-6">u</tspan><tspan fill="#2563EB" dy="-3">e</tspan><tspan fill="#FFFFFF" dy="3">t</tspan><tspan fill="#FFFFFF" dy="6">r</tspan><tspan fill="#FFFFFF" dy="0">a</tspan><tspan fill="#FFFFFF" dy="-6">c</tspan><tspan fill="#FFFFFF" dy="6">k</tspan>
+  </text>
+</svg>

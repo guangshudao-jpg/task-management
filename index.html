@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1><a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="logo"></a></h1>
+            <nav class="site-menu">
+                <ul>
+                    <li><a href="./tasks.html">タスクの作成</a></li>
+                    <li><a href="./guide.html">使い方ガイド</a></li>
+                </ul>
+            </nav>
+        </div>
+
+    </header>
+
+    <main class="main">
+        <div class="task-header">
+            <h1>
+                <p class="task-view-title">現在のタスク</p>
+            </h1>
+            <h1>
+                <p class="clear-task">完了済みのタスク</p>
+            </h1>
+        </div>
+    <button id="delete">現在のタスク一括削除</button>
+    <button id="clear-delete">完了済みのタスク一括削除</button>
+        <div class="value">
+        
+        
+        <div class="task-view">
+            <p id="listnone"></p>
+            <ul class="task-value" id="task-value"></ul>
+        </div>
+
+        <div class="clear-task-view">
+            <p id="clearlistnone"></p>
+            <ul class="clear-task-value" id="clear-task-value"></ul>
+        </div>
+    </div>
+
+
+
+        <div class="calender">
+            <h2 class="calender-title">calender</h2>
+            <ul class="calender-list">
+                <li><img src="./images/january.png" alt="january"></li>
+                <li><img src="./images/february.png" alt="february"></li>
+                <li><img src="./images/march.png" alt="march"></li>
+                <li><img src="./images/april.png" alt="march"></li>
+                <li><img src="./images/may.png" alt="march"></li>
+                <li><img src="./images/june.png" alt="march"></li>
+                <li><img src="./images/july.png" alt="march"></li>
+                <li><img src="./images/august.png" alt="march"></li>
+                <li><img src="./images/september.png" alt="march"></li>
+                <li><img src="./images/october.png" alt="march"></li>
+                <li><img src="./images/november.png" alt="march"></li>
+                <li><img src="./images/december.png" alt="march"></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="copyright">
+            <small>&copy;Duetrack</small>
+        </p>
+    </footer>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>
