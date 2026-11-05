@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Common</title>
-    <link rel="stylesheet" href="./css/index.css">
+    <title>Duetrack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/index.css">
 </head>
-
+ 
 <body>
     <header class="header">
         <div class="header-inner">
-            <h1><a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="logo"></a></h1>
+            <a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="Duetrack"></a>
             <nav class="site-menu">
                 <ul>
                     <li><a href="./tasks.html">タスクの作成</a></li>
@@ -22,61 +23,52 @@
                 </ul>
             </nav>
         </div>
-
     </header>
-
+ 
     <main class="main">
-        <div class="task-header">
-            <h1>
-                <p class="task-view-title">現在のタスク</p>
-            </h1>
-            <h1>
-                <p class="clear-task">完了済みのタスク</p>
-            </h1>
-        </div>
-    <button id="delete">現在のタスク一括削除</button>
-    <button id="clear-delete">完了済みのタスク一括削除</button>
         <div class="value">
-        
-        
-        <div class="task-view">
-            <p id="listnone"></p>
-            <ul class="task-value" id="task-value"></ul>
+            <section class="panel">
+                <div class="panel-head">
+                    <h2 class="panel-title">現在のタスク<span class="count" id="count"></span></h2>
+                    <button class="btn btn-danger" id="delete">すべて削除</button>
+                </div>
+                <p class="empty" id="listnone" hidden>現在のタスクはありません</p>
+                <ul class="task-list" id="task-value"></ul>
+            </section>
+ 
+            <section class="panel">
+                <div class="panel-head">
+                    <h2 class="panel-title">完了済みのタスク<span class="count" id="clear-count"></span></h2>
+                    <button class="btn btn-danger" id="clear-delete">すべて削除</button>
+                </div>
+                <p class="empty" id="clearlistnone" hidden>完了済みのタスクはありません</p>
+                <ul class="task-list" id="clear-task-value"></ul>
+            </section>
         </div>
-
-        <div class="clear-task-view">
-            <p id="clearlistnone"></p>
-            <ul class="clear-task-value" id="clear-task-value"></ul>
-        </div>
-    </div>
-
-
-
-        <div class="calender">
-            <h2 class="calender-title">calender</h2>
+ 
+        <section class="calender">
+            <h2 class="calender-title">カレンダー</h2>
             <ul class="calender-list">
-                <li><img src="./images/january.png" alt="january"></li>
-                <li><img src="./images/february.png" alt="february"></li>
-                <li><img src="./images/march.png" alt="march"></li>
-                <li><img src="./images/april.png" alt="march"></li>
-                <li><img src="./images/may.png" alt="march"></li>
-                <li><img src="./images/june.png" alt="march"></li>
-                <li><img src="./images/july.png" alt="march"></li>
-                <li><img src="./images/august.png" alt="march"></li>
-                <li><img src="./images/september.png" alt="march"></li>
-                <li><img src="./images/october.png" alt="march"></li>
-                <li><img src="./images/november.png" alt="march"></li>
-                <li><img src="./images/december.png" alt="march"></li>
+                <li><img src="./images/january.png" alt="1月" loading="lazy"></li>
+                <li><img src="./images/february.png" alt="2月" loading="lazy"></li>
+                <li><img src="./images/march.png" alt="3月" loading="lazy"></li>
+                <li><img src="./images/april.png" alt="4月" loading="lazy"></li>
+                <li><img src="./images/may.png" alt="5月" loading="lazy"></li>
+                <li><img src="./images/june.png" alt="6月" loading="lazy"></li>
+                <li><img src="./images/july.png" alt="7月" loading="lazy"></li>
+                <li><img src="./images/august.png" alt="8月" loading="lazy"></li>
+                <li><img src="./images/september.png" alt="9月" loading="lazy"></li>
+                <li><img src="./images/october.png" alt="10月" loading="lazy"></li>
+                <li><img src="./images/november.png" alt="11月" loading="lazy"></li>
+                <li><img src="./images/december.png" alt="12月" loading="lazy"></li>
             </ul>
-        </div>
+        </section>
     </main>
-
+ 
     <footer class="footer">
-        <p class="copyright">
-            <small>&copy;Duetrack</small>
-        </p>
+        <p class="copyright"><small>&copy; Duetrack</small></p>
     </footer>
     <script src="./js/index.js"></script>
 </body>
-
+ 
 </html>
