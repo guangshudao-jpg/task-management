@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tasks</title>
-    <link rel="stylesheet" href="./css/tasks.css">
+    <title>タスクの作成 | Duetrack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/tasks.css">
 </head>
-
+ 
 <body>
     <header class="header">
         <div class="header-inner">
-            <h1><a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="logo"></a></h1>
+            <a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="Duetrack"></a>
             <nav class="site-menu">
                 <ul>
                     <li><a href="./tasks.html">タスクの作成</a></li>
@@ -22,31 +23,44 @@
                 </ul>
             </nav>
         </div>
-
     </header>
+ 
     <main class="main">
-        <h1 class="add-task">タスクの追加</h1>
-        <div class="box">
-            <input type="text" name="" id="nameInput" placeholder="タスクの名前を入力してください"><br>
-            <h2 class="h2">期限の入力</h2><br>
-            <input type="date" name="" id="dateInput">
-            <label for="emd-time">
-                <h4 class="bord">:</h4>
-            </label>
-            <input type="time" id="timeInput" name="start-time"><br>
-            <h3 class="h3">備考</h3>
-            <textarea name="memo" id="memoInput" placeholder="任意で記入してください"></textarea><br>
-            <button id="button">保存</button>
-            <p id="save"></p>
+        <h1 class="page-title">タスクの追加</h1>
+ 
+        <div class="form-card">
+            <div class="field">
+                <label for="nameInput">タスク名</label>
+                <input type="text" id="nameInput" placeholder="例：レポートを提出する" autocomplete="off">
+            </div>
+ 
+            <div class="field-row">
+                <div class="field">
+                    <label for="dateInput">期限の日付</label>
+                    <input type="date" id="dateInput">
+                </div>
+                <div class="field">
+                    <label for="timeInput">期限の時間</label>
+                    <input type="time" id="timeInput">
+                </div>
+            </div>
+ 
+            <div class="field">
+                <label for="memoInput">備考<span class="optional">任意</span></label>
+                <textarea id="memoInput" rows="4" placeholder="補足があれば入力してください"></textarea>
+            </div>
+ 
+            <div class="form-footer">
+                <p class="message" id="save" role="status" aria-live="polite"></p>
+                <button class="submit" id="button">保存</button>
+            </div>
         </div>
-
     </main>
+ 
     <footer class="footer">
-        <p class="copyright">
-            <small>&copy;Duetrack</small>
-        </p>
+        <p class="copyright"><small>&copy; Duetrack</small></p>
     </footer>
     <script src="./js/tasks.js"></script>
 </body>
-
+ 
 </html>

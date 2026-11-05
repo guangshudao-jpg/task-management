@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guide</title>
-    <link rel="stylesheet" href="./css/common.css">
-    <link rel="stylesheet" href="./css/guide.css">
+    <title>使い方ガイド | Duetrack</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/guide.css">
 </head>
-
+ 
 <body>
     <header class="header">
         <div class="header-inner">
-            <h1><a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="logo"></a></h1>
+            <a class="title-logo" href="./index.html"><img src="./images/duetrack-logo.svg" alt="Duetrack"></a>
             <nav class="site-menu">
                 <ul>
                     <li><a href="./tasks.html">タスクの作成</a></li>
@@ -23,40 +23,39 @@
                 </ul>
             </nav>
         </div>
-
     </header>
-
-    <main>
-        <div class="guide">
-    <div class="guide-text">
-        <h2>タスクの作成方法</h2>
-        <p>
-            1<br>上部のタスクの作成をクリックし、ページに飛んでください<br>
-            2<br>名前、期限の日にち、時間を入力し、保存ボタンを押してください(備考は任意記載です)<br>
-            3<br>タイトルロゴからトップページに戻ると、先ほど登録したタスクが表示されます<br>
-        </p>
-    </div>
-    <img src="./images/taskmake.png" alt="タスクの作成画面">
-</div>
-
-<div class="guide reverse">
-    <div class="guide-text">
-        <h2>タスクの操作方法</h2>
-        <p>
-            1<br>タスクが完了し次第、完了ボタンを押す事で完了済みのタスクに移されます<br>
-            2<br>完了済みのタスクからは戻すボタンを押す事で現在のタスクに送られ、削除ボタンを押す事でそのタスクを削除する事ができます<br>
-            3<br>上の一括削除ボタンを押す事でそれぞれのすべてのタスクをすべて削除する事ができます<br>
-        </p>
-    </div>
-    <img src="./images/task.png" alt="タスクの操作画面">
-</div>
+ 
+    <main class="main">
+        <h1 class="page-title">使い方ガイド</h1>
+ 
+        <section class="guide">
+            <div class="guide-text">
+                <h2>タスクの作成方法</h2>
+                <ol class="steps">
+                    <li>上部の「タスクの作成」をクリックして、作成ページを開きます。</li>
+                    <li>タスク名と期限の日付・時間を入力し、「保存」を押します。備考は任意です。</li>
+                    <li>ロゴをクリックしてトップページに戻ると、登録したタスクが表示されます。</li>
+                </ol>
+            </div>
+            <img src="./images/taskmake.png" alt="タスクの作成画面" loading="lazy">
+        </section>
+ 
+        <section class="guide reverse">
+            <div class="guide-text">
+                <h2>タスクの操作方法</h2>
+                <ol class="steps">
+                    <li>タスクが終わったら「完了」を押すと、完了済みのタスクに移ります。</li>
+                    <li>完了済みのタスクは、「戻す」で現在のタスクに戻せます。「削除」で、そのタスクを消せます。</li>
+                    <li>各パネルの「すべて削除」で、そのパネルのタスクをまとめて削除できます。</li>
+                </ol>
+            </div>
+            <img src="./images/task.png" alt="タスクの操作画面" loading="lazy">
+        </section>
     </main>
-
+ 
     <footer class="footer">
-        <p class="copyright">
-            <small>&copy;Duetrack</small>
-        </p>
+        <p class="copyright"><small>&copy; Duetrack</small></p>
     </footer>
 </body>
-
+ 
 </html>

@@ -1,36 +1,38 @@
-// 変数定義
 const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-const cleartasks = JSON.parse(localStorage.getItem("cleartasks")) || [];
-
-console.log(tasks);
-console.log(cleartasks);
-// タスクの保存ボタン
-
-document.getElementById("button").addEventListener("click",() => {
-    const name = document.getElementById("nameInput").value;
-    const date = document.getElementById("dateInput").value;
-    const time = document.getElementById("timeInput").value;
-    const memo = document.getElementById("memoInput").value;
-    const save = document.getElementById("save")
-
+ 
+// ---------- 要素 ----------
+const nameInput = document.getElementById("nameInput");
+const dateInput = document.getElementById("dateInput");
+const timeInput = document.getElementById("timeInput");
+const memoInput = document.getElementById("memoInput");
+const message = document.getElementById("save");
+ 
+function showMessage(text, isError) {
+    message.textContent = text;
+    message.classList.toggle("error", isError);
+}
+ 
+// ---------- 保存 ----------
+document.getElementById("button").addEventListener("click", () => {
+    const name = nameInput.value.trim();
+    const date = dateInput.value;
+    const time = timeInput.value;
+    const memo = memoInput.value;
+ 
     if (!name || !date || !time) {
-        alert('すべての項目を入力してください');
-        save.textContent = "";
+        showMessage("タスク名・日付・時間を入力してください", true);
         return;
-    } else {
-        tasks.push({name,date,time,memo});
-        save.textContent = name+"を保存しました";
     }
-
-// ローカルストレージに保存
-
-localStorage.setItem("tasks",JSON.stringify(tasks));
-localStorage.setItem("cleartasks",JSON.stringify(cleartasks));
-
-// フォームの中身をカラにする処理
-
-document.getElementById("nameInput").value="";
-document.getElementById("dateInput").value="";
-document.getElementById("timeInput").value="";
-document.getElementById("memoInput").value="";
+ 
+    tasks.push({ name, date, time, memo });
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+ 
+    showMessage("「" + name + "」を保存しました", false);
+ 
+    // フォームを空にして、続けて入力できるようにする
+    nameInput.value = "";
+    dateInput.value = "";
+    timeInput.value = "";
+    memoInput.value = "";
+    nameInput.focus();
 });
