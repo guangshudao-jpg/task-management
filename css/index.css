@@ -1,26 +1,26 @@
 @charset "utf-8";
- 
+
 /* ---------- layout ---------- */
 .main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 24px 64px;
 }
- 
+
 .value {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     align-items: start;
 }
- 
+
 .panel {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 24px;
 }
- 
+
 .panel-head {
     display: flex;
     justify-content: space-between;
@@ -30,19 +30,19 @@
     margin-bottom: 16px;
     border-bottom: 1px solid var(--line);
 }
- 
+
 .panel-title {
     font-size: 20px;
     font-weight: 700;
 }
- 
+
 .count {
     margin-left: 8px;
     font-size: 14px;
     font-weight: 400;
     color: var(--muted);
 }
- 
+
 /* ---------- buttons ---------- */
 .btn {
     font: inherit;
@@ -55,40 +55,40 @@
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
- 
+
 .btn:hover {
     background: var(--paper);
 }
- 
+
 .btn-primary {
     background: var(--ink);
     border-color: var(--ink);
     color: #fff;
 }
- 
+
 .btn-primary:hover {
     background: #333;
 }
- 
+
 .btn-done {
     background: var(--done);
     border-color: var(--done);
     color: #fff;
 }
- 
+
 .btn-done:hover {
     background: #17613c;
 }
- 
+
 .btn-danger {
     color: var(--danger);
 }
- 
+
 .btn-danger:hover {
     background: #fdecea;
     border-color: var(--danger);
 }
- 
+
 /* ---------- task list ---------- */
 .task-list {
     display: flex;
@@ -97,86 +97,246 @@
     max-height: 480px;
     overflow-y: auto;
 }
- 
+
 .task-item {
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 16px;
 }
- 
+
 .task-name {
     font-size: 17px;
     font-weight: 700;
     overflow-wrap: anywhere;
 }
- 
+
 .task-meta {
     margin-top: 2px;
     font-size: 13px;
     color: var(--muted);
 }
- 
+
 .task-memo {
     margin-top: 8px;
     font-size: 14px;
     white-space: pre-line;
     overflow-wrap: anywhere;
 }
- 
+
 .task-actions {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
     margin-top: 12px;
 }
- 
+
 .empty {
     padding: 32px 0;
     text-align: center;
     color: var(--muted);
     font-size: 14px;
 }
- 
+
+/* ---------- due badges ---------- */
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 1px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.badge.overdue { background: #fdecea; color: var(--danger); }
+.badge.today { background: var(--ink); color: #fff; }
+.badge.upcoming { background: #e8eefc; color: #1e40af; }
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- priority ---------- */
+.badge.prio.high { background: #fff1dc; color: #b45309; }
+.badge.prio.mid { background: #eef0f3; color: #4b5563; }
+.badge.prio.low { background: #f6f7f9; color: #9ca3af; }
+
+.task-item.prio-high { border-left: 4px solid #d97706; }
+
 /* ---------- calendar ---------- */
 .calender {
-    margin-top: 56px;
+    margin-top: 24px;
 }
- 
-.calender-title {
-    font-size: 20px;
-    font-weight: 700;
+
+.cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cal-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.legend {
+    display: flex;
+    gap: 8px;
     margin-bottom: 16px;
 }
- 
-.calender-list {
+
+.cal-weekdays,
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-weekdays {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding-bottom: 6px;
+}
+
+.cal-weekdays span:first-child { color: var(--danger); }
+.cal-weekdays span:last-child { color: #1e40af; }
+
+.cal-grid {
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.cal-day,
+.cal-blank {
+    min-height: 92px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.cal-blank {
+    background: var(--paper);
+}
+
+.cal-day {
+    font: inherit;
     display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 12px;
-    scroll-snap-type: x proximity;
-}
- 
-.calender-list li {
-    flex: 0 0 260px;
-    scroll-snap-align: start;
-}
- 
-.calender-list img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 6px;
     background: var(--surface);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s;
 }
- 
+
+.cal-day:hover { background: var(--paper); }
+
+.cal-day.selected {
+    background: #f0f1f4;
+    box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.cal-num {
+    align-self: flex-start;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 24px;
+    text-align: center;
+}
+
+.cal-day.is-today .cal-num {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+}
+
+.chip {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 0 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chip.overdue { background: #fdecea; color: var(--danger); }
+.chip.today { background: var(--ink); color: #fff; }
+.chip.upcoming { background: #e8eefc; color: #1e40af; }
+.chip.more { color: var(--muted); padding: 0 2px; }
+
+.dots {
+    display: none;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.dot.overdue { background: var(--danger); }
+.dot.today { background: var(--ink); }
+.dot.upcoming { background: #1e40af; }
+
+.cal-detail {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.cal-detail-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cal-detail ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cal-detail li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.cal-detail .time {
+    min-width: 48px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 800px) {
     .value {
         grid-template-columns: 1fr;
     }
- 
+
     .main {
         padding: 24px 16px 48px;
     }
+}
+
+@media (max-width: 600px) {
+    .chip { display: none; }
+    .dots { display: flex; }
+    .cal-day, .cal-blank { min-height: 56px; }
+    .cal-day { padding: 4px; }
 }

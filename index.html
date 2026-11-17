@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
- 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="./css/common.css">
     <link rel="stylesheet" href="./css/index.css">
 </head>
- 
+
 <body>
     <header class="header">
         <div class="header-inner">
@@ -24,7 +24,7 @@
             </nav>
         </div>
     </header>
- 
+
     <main class="main">
         <div class="value">
             <section class="panel">
@@ -35,7 +35,7 @@
                 <p class="empty" id="listnone" hidden>現在のタスクはありません</p>
                 <ul class="task-list" id="task-value"></ul>
             </section>
- 
+
             <section class="panel">
                 <div class="panel-head">
                     <h2 class="panel-title">完了済みのタスク<span class="count" id="clear-count"></span></h2>
@@ -45,30 +45,33 @@
                 <ul class="task-list" id="clear-task-value"></ul>
             </section>
         </div>
- 
-        <section class="calender">
-            <h2 class="calender-title">カレンダー</h2>
-            <ul class="calender-list">
-                <li><img src="./images/january.png" alt="1月" loading="lazy"></li>
-                <li><img src="./images/february.png" alt="2月" loading="lazy"></li>
-                <li><img src="./images/march.png" alt="3月" loading="lazy"></li>
-                <li><img src="./images/april.png" alt="4月" loading="lazy"></li>
-                <li><img src="./images/may.png" alt="5月" loading="lazy"></li>
-                <li><img src="./images/june.png" alt="6月" loading="lazy"></li>
-                <li><img src="./images/july.png" alt="7月" loading="lazy"></li>
-                <li><img src="./images/august.png" alt="8月" loading="lazy"></li>
-                <li><img src="./images/september.png" alt="9月" loading="lazy"></li>
-                <li><img src="./images/october.png" alt="10月" loading="lazy"></li>
-                <li><img src="./images/november.png" alt="11月" loading="lazy"></li>
-                <li><img src="./images/december.png" alt="12月" loading="lazy"></li>
+
+        <section class="panel calender">
+            <div class="cal-head">
+                <h2 class="panel-title" id="cal-title"></h2>
+                <div class="cal-nav">
+                    <button class="btn" id="cal-prev" aria-label="前の月">‹</button>
+                    <button class="btn" id="cal-today">今日</button>
+                    <button class="btn" id="cal-next" aria-label="次の月">›</button>
+                </div>
+            </div>
+            <ul class="legend">
+                <li><span class="badge overdue">期限切れ</span></li>
+                <li><span class="badge today">今日</span></li>
+                <li><span class="badge upcoming">これから</span></li>
             </ul>
+            <div class="cal-weekdays" aria-hidden="true">
+                <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-detail" id="cal-detail" aria-live="polite"></div>
         </section>
     </main>
- 
+
     <footer class="footer">
         <p class="copyright"><small>&copy; Duetrack</small></p>
     </footer>
     <script src="./js/index.js"></script>
 </body>
- 
+
 </html>
